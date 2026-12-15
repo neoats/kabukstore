@@ -1,11 +1,11 @@
 import { Observable } from 'rxjs';
-import { Component, OnInit } from "@angular/core";
-import { ConfigService } from "../shared/services/config.service";
+import { Component, OnInit } from '@angular/core';
+import { ConfigService } from '../shared/services/config.service';
 
 @Component({
-  selector: "app-social",
-  templateUrl: "./social.component.html",
-  styleUrls: ["./social.component.scss"],
+  selector: 'app-social',
+  templateUrl: './social.component.html',
+  styleUrls: ['./social.component.scss'],
 })
 export class SocialComponent implements OnInit {
   // socialsites: {
@@ -28,6 +28,6 @@ export class SocialComponent implements OnInit {
     // return this.config
     //   .getSettings("websites")
     //   .subscribe((data) => (this.socialsites = data));
-    this.socialsites$ = this.config.getSettings("websites");
+    this.socialsites$ = this.config.getSettings('websites');
   }
 }

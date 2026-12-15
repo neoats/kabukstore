@@ -1,13 +1,13 @@
-import { Observable } from "rxjs";
-import { Component, OnInit } from "@angular/core";
+import { Observable } from 'rxjs';
+import { Component, OnInit } from '@angular/core';
 
-import { ConfigService } from "../shared/services/config.service";
-import { IFooter } from "./footer";
+import { ConfigService } from '../shared/services/config.service';
+import { IFooter } from './footer';
 
 @Component({
-  selector: "app-footer",
-  templateUrl: "./footer.component.html",
-  styleUrls: ["./footer.component.css"],
+  selector: 'app-footer',
+  templateUrl: './footer.component.html',
+  styleUrls: ['./footer.component.css'],
 })
 export class FooterComponent implements OnInit {
   // footer$: Observable<IFooter> = new Observable<IFooter>();
@@ -15,7 +15,7 @@ export class FooterComponent implements OnInit {
   constructor(private config: ConfigService) {}
 
   ngOnInit() {
-    this.getPageData("pages", 6);
+    this.getPageData('pages', 6);
   }
 
   getPageData(database: string, id?: number): void {

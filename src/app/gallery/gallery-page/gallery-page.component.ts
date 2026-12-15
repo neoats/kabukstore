@@ -1,74 +1,70 @@
-import { style, transition, trigger, animate,AnimationEvent  } from '@angular/animations';
-import { Component, OnInit ,Input} from "@angular/core";
+import {
+  style,
+  transition,
+  trigger,
+  animate,
+  AnimationEvent,
+} from '@angular/animations';
+import { Component, OnInit, Input, SimpleChanges } from '@angular/core';
+import { GraphService } from 'src/app/graphql/graphql-service';
 
+import { ImageModal } from 'src/app/modals/imageModal';
 interface Item {
   imageSrc: string;
   imageAlt: String;
 }
 
 @Component({
-  selector: "app-gallery-page",
-  templateUrl: "./gallery-page.component.html",
+  selector: 'app-gallery-page',
+  templateUrl: './gallery-page.component.html',
   styleUrls: ['./gallery-lightbox.component.scss'],
   animations: [
     trigger('animation', [
       transition('void => visible', [
-        style({transform: 'scale(0.5)'}),
-        animate('150ms', style({transform: 'scale(1)'}))
+        style({ transform: 'scale(0.5)' }),
+        animate('150ms', style({ transform: 'scale(1)' })),
       ]),
       transition('visible => void', [
-        style({transform: 'scale(1)'}),
-        animate('150ms', style({transform: 'scale(0.5)'}))
+        style({ transform: 'scale(1)' }),
+        animate('150ms', style({ transform: 'scale(0.5)' })),
       ]),
     ]),
     trigger('animation2', [
       transition(':leave', [
-        style({opacity: 1}),
-        animate('50ms', style({opacity: 0.8}))
-      ])
-    ])
-  ]
+        style({ opacity: 1 }),
+        animate('50ms', style({ opacity: 0.8 })),
+      ]),
+    ]),
+  ],
 })
-export class GalleryPageComponent   {
-  @Input() galleryData: Item[] = [ {
-    imageSrc: './assets/images/gallery-images/k1.jpg?crop=100,100,300,300',
-    imageAlt: '1'
-  },
-  {
-    imageSrc: './assets/images/gallery-images/k2.jpg',
-    imageAlt: '2'
-    },
-    {
-      imageSrc: 'https://images.unsplash.com/photo-1642618215095-3523a9a36893?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80',
-      imageAlt: '5'
-    },
-  {
-    imageSrc: './assets/images/gallery-images/k4.jpg',
-    imageAlt: '3'
-  },
-  {
-    imageSrc: './assets/images/gallery-images/k3.jpg',
-    imageAlt: '4'
-  },
-
-  {
-    imageSrc: './assets/images/gallery-images/k5.jpg',
-    imageAlt: '6'
-  }
-];
+export class GalleryPageComponent implements OnInit {
   @Input() showCount = false;
+
+  constructor(private graphService: GraphService) {}
+
+  @Input() galleryData: ImageModal[] = [];
+  error: any;
 
   previewImage = false;
   showMask = false;
-  currentLightboxImage: Item = this.galleryData[0];
+  currentLightboxImage: Item = { imageSrc: '', imageAlt: '' };
+
   currentIndex = 0;
   controls = true;
   totalImageCount = 0;
 
-  constructor() { }
-
   ngOnInit(): void {
-    this.totalImageCount = this.galleryData.length;
+    this.graphService.getImages().subscribe(
+      (images) => {
+        this.galleryData = images;
+        this.totalImageCount = this.galleryData.length;
+        this.currentLightboxImage = this.galleryData[0];
+      },
+      (error) => {
+        this.error = error;
+        console.error('GraphQL error:', error);
+      }
+    );
   }
 
   onPreviewImage(index: number): void {
@@ -79,7 +75,7 @@ export class GalleryPageComponent   {
   }
 
   onAnimationEnd(event: AnimationEvent) {
-    if(event.toState === 'void') {
+    if (event.toState === 'void') {
       this.showMask = false;
     }
   }
@@ -90,7 +86,7 @@ export class GalleryPageComponent   {
 
   next(): void {
     this.currentIndex = this.currentIndex + 1;
-    if(this.currentIndex > this.galleryData.length - 1) {
+    if (this.currentIndex > this.galleryData.length - 1) {
       this.currentIndex = 0;
     }
     this.currentLightboxImage = this.galleryData[this.currentIndex];
@@ -98,7 +94,7 @@ export class GalleryPageComponent   {
 
   prev(): void {
     this.currentIndex = this.currentIndex - 1;
-    if(this.currentIndex < 0) {
+    if (this.currentIndex < 0) {
       this.currentIndex = this.galleryData.length - 1;
     }
     this.currentLightboxImage = this.galleryData[this.currentIndex];

@@ -1,11 +1,11 @@
-import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
-import { GalleryRoutingModule } from "./gallery-routing.module";
-import { GalleryPage2Component } from "./gallery-page2/gallery-page2.component";
+import { GalleryRoutingModule } from './gallery-routing.module';
+import { GalleryPageComponent } from './gallery-page/gallery-page.component';
 
 @NgModule({
-  declarations: [ GalleryPage2Component],
+  declarations: [GalleryPageComponent],
   imports: [CommonModule, GalleryRoutingModule],
 })
 export class GalleryModule {}

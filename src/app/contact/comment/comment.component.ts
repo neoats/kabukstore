@@ -4,7 +4,7 @@ import { formData } from 'src/app/modals/commentData';
 @Component({
   selector: 'app-comment',
   templateUrl: './comment.component.html',
-  styleUrls: ['./comment.component.css']
+  styleUrls: ['./comment.component.css'],
 })
 export class CommentComponent {
   myformData = new formData();
@@ -12,9 +12,6 @@ export class CommentComponent {
   onSubmit() {
     this.myformData.FirstName = this.myformData.FirstName;
     this.myformData.Email = this.myformData.Email;
-
-
-
   }
   getFirstName() {
     const firstName = this.myformData.FirstName;

@@ -2,7 +2,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http';
 import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
-import {  ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 
 // Components
 import { AppComponent } from './app.component';
@@ -28,8 +28,6 @@ import { SocialComponent } from './social/social.component';
 import { GoogleMapsModule } from '@angular/google-maps';
 import { GraphQLModule } from './graphql.module';
 
-
-
 @NgModule({
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 
@@ -39,7 +37,6 @@ import { GraphQLModule } from './graphql.module';
     NavigationComponent,
     NavmenuComponent,
     SocialComponent,
-
   ],
   imports: [
     AboutModule,
@@ -62,9 +59,7 @@ import { GraphQLModule } from './graphql.module';
       passThruUnknownUrl: true,
     }),
     GoogleMapsModule,
-
-
-  ],
+  ] /*  */,
   providers: [ConfigService],
   bootstrap: [AppComponent],
 })
